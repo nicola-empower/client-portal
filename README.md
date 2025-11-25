@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Client Portal & Onboarding System
 
-## Getting Started
+A premium, secure, and automated client onboarding platform designed for Virtual Assistants and Service Providers. This application streamlines the client journey from contract signing to project kickoff, ensuring a professional and seamless experience.
 
-First, run the development server:
+##  Key Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+###  Client Portal (Admin Dashboard)
+-   **Centralised Management**: View all clients, project statuses, and pending actions in one dashboard.
+-   **Smart Filtering**: Filter clients by "Active", "Pending", or "All" with a single click.
+-   **Project Scoping**: Define detailed project scopes, action plans, and client requirements.
+-   **Document Centre**: Manage generated contracts and uploaded files.
+-   **Real-time Notifications**: Get alerts when clients sign contracts, pay deposits, or upload files.
+-   **UK Localisation**: Fully localised for the UK market (GBP £, DD/MM/YYYY dates, UK spelling).
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+###  Client Onboarding Experience
+-   **Personalised Welcome**: Clients receive a branded, warm welcome tailored to their industry.
+-   **Step-by-Step Flow**: A guided, gated process ensures clients complete steps in order:
+    1.  **Contract**: Digital signature with auto-generated PDF.
+    2.  **Payment**: Secure deposit handling.
+    3.  **Intake Form**: Detailed questionnaire for project specifics.
+    4.  **File Upload**: Drag-and-drop file sharing.
+    5.  **Credentials**: "Secure Vault" for encrypted password sharing.
+-   **Advanced Animations**:
+    -   **Shared Layout Transitions**: Smooth morphing effects between dashboard cards and full views.
+    -   **Physics-Based Interactions**: Tactile feedback (e.g., shaking locks) for intuitive UX.
+    -   **Mode-Aware Transitions**: Dramatic visual shifts for secure sections.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+##  Tech Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+-   **Framework**: [Next.js 14](https://nextjs.org/) (React)
+-   **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
+-   **Animations**: [Framer Motion](https://www.framer.com/motion/)
+-   **Language**: TypeScript
+-   **State Management**: React Hooks (`useState`, `useEffect`)
 
-## Learn More
+##  Getting Started
 
-To learn more about Next.js, take a look at the following resources:
+1.  **Clone the repository**:
+    ```bash
+    git clone https://github.com/nicola-empower/client-portal.git
+    ```
+2.  **Install dependencies**:
+    ```bash
+    npm install
+    ```
+3.  **Run the development server**:
+    ```bash
+    npm run dev
+    ```
+4.  **Open the app**:
+    Visit `http://localhost:3000` in your browser.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+##  Design Philosophy
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The application is built with a "Premium & Trustworthy" aesthetic in mind. It uses a sophisticated colour palette (Deep Jungle Green, Sage, Lavender) and glassmorphism effects to convey professionalism. The animations are designed to be "developer-grade" - smooth, physics-based, and purposeful, enhancing the user experience without being distracting.
 
-## Deploy on Vercel
+##  License
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+This project is licensed under the MIT License.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Nicola Berry | Empower Digital Solutions**
