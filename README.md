@@ -2,6 +2,8 @@
 
 A premium, secure, and automated client onboarding platform designed for Virtual Assistants and Service Providers. This application streamlines the client journey from contract signing to project kickoff, ensuring a professional and seamless experience.
 
+<img width="2817" height="1510" alt="image" src="https://github.com/user-attachments/assets/f80cb5dd-4f0b-45ce-a939-cae9d4ebf0b8" />
+
 ##  Key Features
 
 ###  Client Portal (Admin Dashboard)
