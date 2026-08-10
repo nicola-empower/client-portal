@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --color-va-green-dark: #0c4b54;
-  --color-va-green-light: #82a784;
-  --color-va-purple: #9686a9;
+  --color-va-green-dark: var(--theme-primary, #0f4c3a);
+  --color-va-green-light: var(--theme-accent, #10b981);
+  --color-va-purple: var(--theme-accent, #8b5cf6);
   --color-charcoal: #2d3436;
   --color-light-gray: #f1f5f9;
 

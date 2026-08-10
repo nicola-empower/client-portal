@@ -8,7 +8,8 @@ export type UseCaseType =
     | 'writing'
     | 'hr-consulting'
     | 'construction'
-    | 'event-planning';
+    | 'event-planning'
+    | 'custom';
 
 export type StepType = 'contract' | 'payment' | 'form' | 'file-upload' | 'credentials' | 'review';
 
@@ -28,6 +29,14 @@ export interface UseCaseConfig {
     steps: OnboardingStep[];
 }
 
+export interface EncryptedVaultPayload {
+    cipherText: string;
+    hash: string;
+    algorithm: string;
+    timestamp: string;
+    engine: 'Rust WASM (AES-256-GCM)' | 'Pure TS Cryptography (AES-256 Fallback)';
+}
+
 export interface ClientData {
     contractSigned: boolean;
     signature?: string;
@@ -35,6 +44,7 @@ export interface ClientData {
     formData: Record<string, any>;
     files: string[];
     credentials: Record<string, string>;
+    vaultPayload?: EncryptedVaultPayload;
 }
 
 export interface Notification {
@@ -51,6 +61,30 @@ export interface ProjectScope {
     clientNeeds: string[];
 }
 
+export interface RoadmapItem {
+    id: string;
+    title: string;
+    status: 'completed' | 'in-progress' | 'upcoming';
+    dueDate: string;
+    assignedTo: string;
+}
+
+export interface SharedResource {
+    id: string;
+    title: string;
+    category: 'Canva' | 'Drive' | 'Loom' | 'Doc';
+    url: string;
+}
+
+export interface BrandTheme {
+    id: string;
+    name: string;
+    primaryColor: string; // e.g. '#0F4C3A'
+    accentColor: string;  // e.g. '#7C3AED'
+    gradientFrom: string;
+    gradientTo: string;
+}
+
 export interface Client {
     id: string;
     name: string;
@@ -62,4 +96,8 @@ export interface Client {
     lastActive: Date;
     data: ClientData;
     scope?: ProjectScope;
+    roadmap?: RoadmapItem[];
+    resources?: SharedResource[];
+    customSteps?: OnboardingStep[];
 }
+

@@ -134,11 +134,17 @@ export default function PortalView({
                             Continue Form
                         </button>
                     )}
-                    <button className="bg-white/20 text-white px-4 py-2 rounded-lg font-medium hover:bg-white/30 transition-colors">
+                    <button
+                        onClick={onUploadFiles}
+                        className="bg-white/20 text-white px-4 py-2 rounded-lg font-medium hover:bg-white/30 transition-colors"
+                    >
                         Upload Files
                     </button>
-                    <button className="bg-white/20 text-white px-4 py-2 rounded-lg font-medium hover:bg-white/30 transition-colors">
-                        View Timeline
+                    <button
+                        onClick={onBookCall}
+                        className="bg-white/20 text-white px-4 py-2 rounded-lg font-medium hover:bg-white/30 transition-colors"
+                    >
+                        View Timeline & Booking
                     </button>
                 </div>
             </div>

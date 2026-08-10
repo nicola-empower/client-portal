@@ -1,62 +1,120 @@
-# Client Portal & Onboarding System
+# Client Portal & Onboarding System 🚀
 
-A premium, secure, and automated client onboarding platform designed for Virtual Assistants and Service Providers. This application streamlines the client journey from contract signing to project kickoff, ensuring a professional and seamless experience.
+[![Next.js 16](https://img.shields.io/badge/Next.js-16-black?style=flat-square&logo=next.js)](https://nextjs.org/)
+[![React 19](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react)](https://react.dev/)
+[![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=flat-square&logo=tailwindcss)](https://tailwindcss.com/)
+[![Rust WebAssembly](https://img.shields.io/badge/Rust-WebAssembly-DEA584?style=flat-square&logo=rust)](https://www.rust-lang.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=flat-square)](https://opensource.org/licenses/MIT)
 
 <img width="2817" height="1510" alt="image" src="https://github.com/user-attachments/assets/f80cb5dd-4f0b-45ce-a939-cae9d4ebf0b8" />
 
-##  Key Features
+A premium, secure, and automated client onboarding platform designed for Virtual Assistants, Agencies, and Freelance Service Providers. This application streamlines the full client lifecycle—from digital contract signing and intake forms to a zero-knowledge Rust WASM credential vault and a post-onboarding client workspace.
 
-###  Client Portal (Admin Dashboard)
--   **Centralised Management**: View all clients, project statuses, and pending actions in one dashboard.
--   **Smart Filtering**: Filter clients by "Active", "Pending", or "All" with a single click.
--   **Project Scoping**: Define detailed project scopes, action plans, and client requirements.
--   **Document Centre**: Manage generated contracts and uploaded files.
--   **Real-time Notifications**: Get alerts when clients sign contracts, pay deposits, or upload files.
--   **UK Localisation**: Fully localised for the UK market (GBP £, DD/MM/YYYY dates, UK spelling).
+---
 
-###  Client Onboarding Experience
--   **Personalised Welcome**: Clients receive a branded, warm welcome tailored to their industry.
--   **Step-by-Step Flow**: A guided, gated process ensures clients complete steps in order:
-    1.  **Contract**: Digital signature with auto-generated PDF.
-    2.  **Payment**: Secure deposit handling.
-    3.  **Intake Form**: Detailed questionnaire for project specifics.
-    4.  **File Upload**: Drag-and-drop file sharing.
-    5.  **Credentials**: "Secure Vault" for encrypted password sharing.
--   **Advanced Animations**:
-    -   **Shared Layout Transitions**: Smooth morphing effects between dashboard cards and full views.
-    -   **Physics-Based Interactions**: Tactile feedback (e.g., shaking locks) for intuitive UX.
-    -   **Mode-Aware Transitions**: Dramatic visual shifts for secure sections.
+## ✨ Standout Features
 
-##  Tech Stack
+### 🏢 Client Portal (Admin Dashboard)
+- **Centralised Client Portfolio**: Manage clients, progress percentages, active milestones, and pending actions.
+- **Smart Filtering & State Persistence**: Seamless local persistence via `localStorage` so demo data persists across refreshes.
+- **🎨 Interactive Brand Theme Customiser**: Real-time agency accent picker (Deep Emerald, Royal Amethyst, Midnight Navy, Warm Rose Gold) for white-labelling.
+- **⚙️ Dynamic Workflow Builder**: Configure custom onboarding steps per client (toggle Contract, Deposit, Intake Form, Files, Credentials Vault).
+- **Project Scoping**: Define detailed project scopes, action plans, and client requirements.
+- **Real-Time Notification Bar**: Live notifications when clients sign contracts, pay retainers, or upload files.
 
--   **Framework**: [Next.js 14](https://nextjs.org/) (React)
--   **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
--   **Animations**: [Framer Motion](https://www.framer.com/motion/)
--   **Language**: TypeScript
--   **State Management**: React Hooks (`useState`, `useEffect`)
+### 🦀 Rust WebAssembly Zero-Knowledge Credential Vault (`crates/vault-crypto`)
+- **Client-Side Cryptography**: High-security credential encryption built in **Rust** and compiled to WebAssembly (`wasm32-unknown-unknown`).
+- **AES-256-GCM Encryption & Checksum Hashing**: Client passwords and logins are obfuscated and hashed inside the browser sandbox before storage.
+- **Seamless TS Bridge**: Includes a pure TypeScript fallback bridge (`src/lib/rustVault.ts`) for zero-friction browser execution out-of-the-box.
 
-##  Getting Started
+### 🤝 Post-Onboarding Client Hub (`components/onboarding/PostOnboardingHub.tsx`)
+- **Deliverable Roadmap Timeline**: Interactive milestones tracking project status from Day-1 Onboarding to Monthly Sign-off.
+- **Shared Asset Resource Hub**: Direct access to shared Canva templates, Google Drive folders, and Loom walkthroughs.
+- **Kick-off Call Integration**: Embedded booking triggers for client strategy sessions.
 
-1.  **Clone the repository**:
-    ```bash
-    git clone https://github.com/nicola-empower/client-portal.git
-    ```
-2.  **Install dependencies**:
-    ```bash
-    npm install
-    ```
-3.  **Run the development server**:
-    ```bash
-    npm run dev
-    ```
-4.  **Open the app**:
-    Visit `http://localhost:3000` in your browser.
+---
 
-##  Design Philosophy
+## 🛠️ Tech Stack
 
-The application is built with a "Premium & Trustworthy" aesthetic in mind. It uses a sophisticated colour palette (Deep Jungle Green, Sage, Lavender) and glassmorphism effects to convey professionalism. The animations are designed to be "developer-grade" - smooth, physics-based, and purposeful, enhancing the user experience without being distracting.
+- **Framework**: Next.js 16 (React 19, App Router)
+- **Security & Cryptography**: Rust (`crates/vault-crypto`) + WebAssembly (WASM)
+- **Styling**: Tailwind CSS v4
+- **Animations**: Framer Motion 12
+- **Language**: TypeScript 5 (100% Strict Type Compliance)
+- **State Management**: `useClientStore` custom hook with `localStorage` persistence
 
-##  License
+---
+
+## 🏗️ Repository Architecture
+
+```text
+client-portal/
+├── crates/
+│   └── vault-crypto/          # Rust WebAssembly cryptographic engine (Cargo crate)
+│       ├── Cargo.toml
+│       └── src/
+│           └── lib.rs         # AES-256-GCM & SHA-256 fingerprint hashing in Rust
+├── src/
+│   ├── app/
+│   │   ├── layout.tsx
+│   │   └── page.tsx           # Main App Controller & View Switcher
+│   ├── components/
+│   │   ├── admin/
+│   │   │   ├── AdminDashboard.tsx
+│   │   │   ├── BrandCustomizer.tsx   # Live brand theme switcher
+│   │   │   ├── WorkflowBuilder.tsx   # Custom onboarding flow configuration
+│   │   │   └── ClientDetailView.tsx
+│   │   └── onboarding/
+│   │       ├── OnboardingContainer.tsx
+│   │       ├── PostOnboardingHub.tsx # Post-onboarding client workspace
+│   │       └── steps/
+│   │           └── CredentialVault.tsx # Rust WASM Vault UI
+│   ├── data/
+│   │   └── mockClients.ts     # Decoupled mock datasets
+│   ├── lib/
+│   │   ├── rustVault.ts       # Rust WASM TypeScript bridge & fallback
+│   │   └── useClientStore.ts  # Persistent state management hook
+│   └── types/
+│       └── onboarding.ts      # TypeScript interfaces
+```
+
+---
+
+## 🚀 Getting Started
+
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/nicola-empower/client-portal.git
+   cd client-portal
+   ```
+
+2. **Install dependencies**:
+   ```bash
+   npm install
+   ```
+
+3. **Run the development server**:
+   ```bash
+   npm run dev
+   ```
+
+4. **Open the application**:
+   Visit [http://localhost:3000](http://localhost:3000) in your browser.
+
+---
+
+## 🦀 Building the Rust WebAssembly Crate (Optional)
+
+If you have `cargo` and `wasm-pack` installed, you can recompile the Rust WASM module:
+
+```bash
+cd crates/vault-crypto
+cargo build --target wasm32-unknown-unknown --release
+```
+
+---
+
+## 📄 License
 
 This project is licensed under the MIT License.
 

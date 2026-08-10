@@ -62,7 +62,7 @@ export default function BrandingQuestionnaire({ onComplete, onBack }: BrandingQu
                     <h3 className="text-xl font-semibold mb-6">Who are we talking to?</h3>
                     <textarea
                         className="w-full p-4 border border-gray-300 rounded-xl focus:ring-2 focus:ring-va-green-light outline-none h-32 mb-6"
-                        placeholder="Describe your ideal customer (e.g., 'Busy moms aged 30-45 who love organic food')..."
+                        placeholder="Describe your ideal customer (e.g., 'Busy mums aged 30-45 who love organic food')..."
                         value={audience}
                         onChange={(e) => setAudience(e.target.value)}
                     />

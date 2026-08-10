@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Client, UseCaseType, Notification, ProjectScope } from '../../types/onboarding';
+import { Client, UseCaseType, Notification, ProjectScope, BrandTheme } from '../../types/onboarding';
 import NotificationSidebar from './NotificationSidebar';
 
 interface AdminDashboardProps {
@@ -8,9 +8,23 @@ interface AdminDashboardProps {
     onViewPortal: (client: Client) => void;
     onViewDetails: (client: Client) => void;
     notifications: Notification[];
+    brandTheme?: BrandTheme;
+    onOpenBrandCustomizer?: () => void;
+    onOpenWorkflowBuilder?: () => void;
+    onResetDemo?: () => void;
 }
 
-export default function AdminDashboard({ clients, onAddClient, onViewPortal, onViewDetails, notifications }: AdminDashboardProps) {
+export default function AdminDashboard({
+    clients,
+    onAddClient,
+    onViewPortal,
+    onViewDetails,
+    notifications,
+    brandTheme,
+    onOpenBrandCustomizer,
+    onOpenWorkflowBuilder,
+    onResetDemo,
+}: AdminDashboardProps) {
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [isSidebarOpen, setIsSidebarOpen] = useState(true);
     const [filter, setFilter] = useState<'all' | 'active' | 'pending'>('all');
@@ -60,34 +74,79 @@ export default function AdminDashboard({ clients, onAddClient, onViewPortal, onV
     };
 
     return (
-        <div className="min-h-screen bg-slate-900 text-white relative overflow-hidden">
+        <div
+            style={{
+                backgroundColor: brandTheme ? `color-mix(in srgb, ${brandTheme.primaryColor} 25%, #090e18)` : '#0f172a',
+            }}
+            className="min-h-screen text-white relative overflow-hidden transition-colors duration-500"
+        >
             {/* Background Gradients */}
             <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0 pointer-events-none">
-                <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-va-green-dark/20 blur-[100px]"></div>
-                <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-blue-900/20 blur-[100px]"></div>
+                <div
+                    className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full blur-[120px] transition-all duration-500"
+                    style={{ backgroundColor: brandTheme?.primaryColor || '#0c4b54', opacity: 0.45 }}
+                ></div>
+                <div
+                    className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] rounded-full blur-[120px] transition-all duration-500"
+                    style={{ backgroundColor: brandTheme?.accentColor || '#10b981', opacity: 0.3 }}
+                ></div>
             </div>
 
             <div className={`relative z-10 transition-all duration-300 ${isSidebarOpen ? 'mr-80' : ''}`}>
                 <div className="max-w-7xl mx-auto p-8">
                     {/* Header */}
-                    <div className="flex justify-between items-center mb-12">
+                    <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-12">
                         <div>
-                            <h1 className="text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400">
-                                Client Portal
-                            </h1>
+                            <div className="flex items-center gap-3">
+                                <h1 className="text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400">
+                                    Client Portal
+                                </h1>
+                                <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-500/20 text-purple-300 border border-purple-400/30 flex items-center gap-1">
+                                    🦀 Rust WASM
+                                </span>
+                            </div>
                             <p className="text-gray-400 mt-2">Welcome back, Administrator.</p>
                         </div>
-                        <div className="flex gap-4">
+                        <div className="flex flex-wrap items-center gap-3">
+                            {onOpenBrandCustomizer && (
+                                <button
+                                    onClick={onOpenBrandCustomizer}
+                                    className="px-4 py-2.5 rounded-xl bg-white/10 border border-white/20 hover:bg-white/20 transition-all text-xs font-semibold flex items-center gap-2"
+                                >
+                                    <span>🎨</span> Brand Theme
+                                </button>
+                            )}
+                            {onOpenWorkflowBuilder && (
+                                <button
+                                    onClick={onOpenWorkflowBuilder}
+                                    className="px-4 py-2.5 rounded-xl bg-white/10 border border-white/20 hover:bg-white/20 transition-all text-xs font-semibold flex items-center gap-2"
+                                >
+                                    <span>⚙️</span> Custom Flow
+                                </button>
+                            )}
+                            {onResetDemo && (
+                                <button
+                                    onClick={onResetDemo}
+                                    className="px-3 py-2.5 rounded-xl bg-red-500/10 border border-red-500/20 hover:bg-red-500/20 text-red-300 transition-all text-xs font-semibold"
+                                    title="Reset local changes back to original demo data"
+                                >
+                                    🔄 Reset
+                                </button>
+                            )}
                             <button
                                 onClick={() => setIsSidebarOpen(!isSidebarOpen)}
                                 className="p-3 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition-all relative"
                             >
                                 <span className="text-xl">🔔</span>
-                                <span className="absolute top-2 right-2 w-2 h-2 bg-va-green-light rounded-full animate-pulse"></span>
+                                <span
+                                    className="absolute top-2 right-2 w-2 h-2 rounded-full animate-pulse"
+                                    style={{ backgroundColor: brandTheme?.accentColor || '#10b981' }}
+                                ></span>
                             </button>
                             <button
                                 onClick={() => setIsModalOpen(true)}
-                                className="bg-gradient-to-r from-va-green-dark to-va-green-light text-white px-6 py-3 rounded-xl font-bold hover:shadow-[0_0_20px_rgba(74,222,128,0.3)] transition-all flex items-center"
+                                style={brandTheme ? { background: `linear-gradient(to right, ${brandTheme.primaryColor}, ${brandTheme.accentColor})` } : {}}
+                                className="text-white px-6 py-3 rounded-xl font-bold hover:shadow-lg transition-all flex items-center shadow-md"
                             >
                                 <span className="text-xl mr-2">+</span> New Client
                             </button>
@@ -98,32 +157,46 @@ export default function AdminDashboard({ clients, onAddClient, onViewPortal, onV
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
                         <div
                             onClick={() => setFilter('all')}
-                            className={`bg-white/5 backdrop-blur-md p-6 rounded-2xl border transition-all group cursor-pointer ${filter === 'all' ? 'border-va-green-light bg-white/10' : 'border-white/10 hover:border-white/20'}`}
+                            style={filter === 'all' && brandTheme ? { borderColor: brandTheme.accentColor, backgroundColor: `${brandTheme.accentColor}18` } : {}}
+                            className={`bg-white/5 backdrop-blur-md p-6 rounded-2xl border transition-all group cursor-pointer ${filter === 'all' ? 'border-emerald-400 bg-white/10' : 'border-white/10 hover:border-white/20'}`}
                         >
                             <h3 className="text-gray-400 text-xs font-bold uppercase tracking-wider mb-2">Total Clients</h3>
-                            <p className="text-4xl font-bold text-white group-hover:text-va-green-light transition-colors">{clients.length}</p>
+                            <p
+                                className="text-4xl font-bold text-white transition-colors"
+                                style={brandTheme ? { color: filter === 'all' ? brandTheme.accentColor : 'white' } : {}}
+                            >
+                                {clients.length}
+                            </p>
                         </div>
                         <div
                             onClick={() => setFilter('active')}
+                            style={filter === 'active' && brandTheme ? { borderColor: brandTheme.accentColor, backgroundColor: `${brandTheme.accentColor}18` } : {}}
                             className={`bg-white/5 backdrop-blur-md p-6 rounded-2xl border transition-all group cursor-pointer ${filter === 'active' ? 'border-blue-400 bg-white/10' : 'border-white/10 hover:border-white/20'}`}
                         >
                             <h3 className="text-gray-400 text-xs font-bold uppercase tracking-wider mb-2">Active Projects</h3>
-                            <p className="text-4xl font-bold text-white group-hover:text-blue-400 transition-colors">
+                            <p
+                                className="text-4xl font-bold text-white transition-colors"
+                                style={brandTheme ? { color: filter === 'active' ? brandTheme.accentColor : 'white' } : {}}
+                            >
                                 {clients.filter((c) => c.status === 'active').length}
                             </p>
                         </div>
                         <div
                             onClick={() => setFilter('pending')}
+                            style={filter === 'pending' && brandTheme ? { borderColor: brandTheme.accentColor, backgroundColor: `${brandTheme.accentColor}18` } : {}}
                             className={`bg-white/5 backdrop-blur-md p-6 rounded-2xl border transition-all group cursor-pointer ${filter === 'pending' ? 'border-orange-400 bg-white/10' : 'border-white/10 hover:border-white/20'}`}
                         >
                             <h3 className="text-gray-400 text-xs font-bold uppercase tracking-wider mb-2">Pending Actions</h3>
-                            <p className="text-4xl font-bold text-white group-hover:text-orange-400 transition-colors">
+                            <p
+                                className="text-4xl font-bold text-white transition-colors"
+                                style={brandTheme ? { color: filter === 'pending' ? brandTheme.accentColor : 'white' } : {}}
+                            >
                                 {clients.filter((c) => c.status === 'pending').length}
                             </p>
                         </div>
                     </div>
 
-                    {/* Client List (Updated for Dark Mode) */}
+                    {/* Client List */}
                     <div className="bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10 overflow-hidden">
                         <div className="p-6 border-b border-white/10 flex justify-between items-center">
                             <h2 className="text-xl font-bold text-white">
@@ -150,11 +223,22 @@ export default function AdminDashboard({ clients, onAddClient, onViewPortal, onV
                                     {filteredClients.map((client) => (
                                         <tr key={client.id} className="hover:bg-white/5 transition-colors group cursor-pointer" onClick={() => onViewDetails(client)}>
                                             <td className="px-6 py-4">
-                                                <div className="font-bold text-white group-hover:text-va-green-light transition-colors">{client.name}</div>
+                                                <div className="font-bold text-white group-hover:text-emerald-300 transition-colors">{client.name}</div>
                                                 <div className="text-sm text-gray-500">{client.company}</div>
                                             </td>
                                             <td className="px-6 py-4">
-                                                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-500/10 text-blue-400 border border-blue-500/20 capitalize">
+                                                <span
+                                                    style={
+                                                        brandTheme
+                                                            ? {
+                                                                  backgroundColor: `${brandTheme.accentColor}18`,
+                                                                  color: brandTheme.accentColor,
+                                                                  borderColor: `${brandTheme.accentColor}35`,
+                                                              }
+                                                            : {}
+                                                    }
+                                                    className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-500/10 text-blue-400 border border-blue-500/20 capitalize"
+                                                >
                                                     {client.workflow.replace('-', ' ')}
                                                 </span>
                                             </td>
@@ -162,8 +246,11 @@ export default function AdminDashboard({ clients, onAddClient, onViewPortal, onV
                                                 <div className="flex items-center">
                                                     <div className="w-full bg-gray-700 rounded-full h-1.5 mr-3 max-w-[100px]">
                                                         <div
-                                                            className="bg-va-green-light h-1.5 rounded-full shadow-[0_0_10px_rgba(74,222,128,0.5)]"
-                                                            style={{ width: `${client.progress}%` }}
+                                                            className="h-1.5 rounded-full shadow-sm transition-all"
+                                                            style={{
+                                                                width: `${client.progress}%`,
+                                                                backgroundColor: brandTheme?.accentColor || '#10b981',
+                                                            }}
                                                         ></div>
                                                     </div>
                                                     <span className="text-sm text-gray-400">{client.progress}%</span>
@@ -196,7 +283,8 @@ export default function AdminDashboard({ clients, onAddClient, onViewPortal, onV
                                                         e.stopPropagation();
                                                         onViewDetails(client);
                                                     }}
-                                                    className="text-va-green-light hover:text-white font-semibold text-sm transition-colors"
+                                                    style={brandTheme ? { color: brandTheme.accentColor } : {}}
+                                                    className="font-semibold text-sm hover:underline transition-colors"
                                                 >
                                                     Manage →
                                                 </button>
@@ -215,6 +303,7 @@ export default function AdminDashboard({ clients, onAddClient, onViewPortal, onV
                 notifications={notifications}
                 isOpen={isSidebarOpen}
                 onClose={() => setIsSidebarOpen(false)}
+                brandTheme={brandTheme}
             />
 
             {/* Add Client Modal (Dark Mode) */}

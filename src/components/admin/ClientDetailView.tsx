@@ -1,20 +1,40 @@
 import React, { useState } from 'react';
-import { Client, ProjectScope } from '../../types/onboarding';
+import { Client, ProjectScope, BrandTheme } from '../../types/onboarding';
+import ContractModal from './ContractModal';
 
 interface ClientDetailViewProps {
     client: Client;
     onBack: () => void;
     onUpdateScope?: (clientId: string, newScope: ProjectScope) => void;
+    brandTheme?: BrandTheme;
 }
 
-export default function ClientDetailView({ client, onBack, onUpdateScope }: ClientDetailViewProps) {
+export default function ClientDetailView({ client, onBack, onUpdateScope, brandTheme }: ClientDetailViewProps) {
     const [activeTab, setActiveTab] = useState<'overview' | 'documents' | 'files'>('overview');
     const [isEditingScope, setIsEditingScope] = useState(false);
+    const [isContractModalOpen, setIsContractModalOpen] = useState(false);
 
     // Edit Scope State
     const [editDescription, setEditDescription] = useState(client.scope?.description || '');
     const [editTasks, setEditTasks] = useState(client.scope?.vaTasks.join('\n') || '');
     const [editNeeds, setEditNeeds] = useState(client.scope?.clientNeeds.join('\n') || '');
+
+    const [actionToast, setActionToast] = useState<string | null>(null);
+    const [sharedFiles, setSharedFiles] = useState<string[]>(['Onboarding_Welcome_Pack_v2.pdf']);
+    const fileInputRef = React.useRef<HTMLInputElement | null>(null);
+
+    const triggerToast = (msg: string) => {
+        setActionToast(msg);
+        setTimeout(() => setActionToast(null), 3000);
+    };
+
+    const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+        if (e.target.files && e.target.files.length > 0) {
+            const fileName = e.target.files[0].name;
+            setSharedFiles(prev => [...prev, fileName]);
+            triggerToast(`📤 Shared "${fileName}" with client portal!`);
+        }
+    };
 
     const handleSaveScope = () => {
         if (!onUpdateScope) return;
@@ -37,7 +57,12 @@ export default function ClientDetailView({ client, onBack, onUpdateScope }: Clie
     };
 
     return (
-        <div className="min-h-screen bg-slate-900 text-white p-8">
+        <div
+            style={{
+                backgroundColor: brandTheme ? `color-mix(in srgb, ${brandTheme.primaryColor} 25%, #090e18)` : '#0f172a',
+            }}
+            className="min-h-screen text-white p-8 transition-colors duration-500"
+        >
             <div className="max-w-6xl mx-auto">
                 {/* Header */}
                 <div className="flex items-center mb-8">
@@ -221,17 +246,34 @@ export default function ClientDetailView({ client, onBack, onUpdateScope }: Clie
                                 </div>
                             </div>
 
+                            {/* Toast Notification Banner */}
+                            {actionToast && (
+                                <div className="bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 px-4 py-3 rounded-xl text-sm font-semibold animate-in fade-in duration-200 flex items-center justify-between">
+                                    <span>{actionToast}</span>
+                                    <button onClick={() => setActionToast(null)} className="text-xs text-emerald-400 hover:text-white">✕</button>
+                                </div>
+                            )}
+
                             <div>
                                 <h3 className="text-lg font-bold text-white mb-4">Quick Actions</h3>
-                                <div className="flex gap-4">
-                                    <button className="px-4 py-2 bg-white/10 hover:bg-white/20 rounded-lg text-sm font-medium transition-colors">
-                                        Send Email Reminder
+                                <div className="flex flex-wrap gap-4">
+                                    <button
+                                        onClick={() => triggerToast(`📧 Onboarding reminder email sent to ${client.email}!`)}
+                                        className="px-4 py-2 bg-white/10 hover:bg-white/20 rounded-lg text-sm font-medium transition-colors border border-white/10 flex items-center gap-2"
+                                    >
+                                        <span>📧</span> Send Email Reminder
                                     </button>
-                                    <button className="px-4 py-2 bg-white/10 hover:bg-white/20 rounded-lg text-sm font-medium transition-colors">
-                                        Reset Password
+                                    <button
+                                        onClick={() => triggerToast(`🔑 Password reset link generated and dispatched to ${client.name}!`)}
+                                        className="px-4 py-2 bg-white/10 hover:bg-white/20 rounded-lg text-sm font-medium transition-colors border border-white/10 flex items-center gap-2"
+                                    >
+                                        <span>🔑</span> Reset Password
                                     </button>
-                                    <button className="px-4 py-2 bg-red-500/10 hover:bg-red-500/20 text-red-400 rounded-lg text-sm font-medium transition-colors">
-                                        Archive Client
+                                    <button
+                                        onClick={() => triggerToast(`📁 Client "${client.name}" has been marked as Archived.`)}
+                                        className="px-4 py-2 bg-red-500/10 hover:bg-red-500/20 text-red-400 rounded-lg text-sm font-medium transition-colors border border-red-500/20 flex items-center gap-2"
+                                    >
+                                        <span>📦</span> Archive Client
                                     </button>
                                 </div>
                             </div>
@@ -242,8 +284,11 @@ export default function ClientDetailView({ client, onBack, onUpdateScope }: Clie
                         <div>
                             <div className="flex justify-between items-center mb-6">
                                 <h3 className="text-lg font-bold text-white">Generated Documents</h3>
-                                <button className="px-4 py-2 bg-va-green-dark hover:bg-va-green-light text-white rounded-lg text-sm font-medium transition-colors shadow-lg">
-                                    + Generate New Contract
+                                <button
+                                    onClick={() => setIsContractModalOpen(true)}
+                                    className="px-4 py-2 bg-va-green-dark hover:bg-va-green-light text-white rounded-lg text-sm font-medium transition-colors shadow-lg flex items-center gap-2"
+                                >
+                                    <span>📄</span> + Generate New Contract
                                 </button>
                             </div>
 
@@ -253,20 +298,40 @@ export default function ClientDetailView({ client, onBack, onUpdateScope }: Clie
                                         <div className="flex items-center">
                                             <span className="text-2xl mr-4">📄</span>
                                             <div>
-                                                <div className="font-medium text-white">Signed Service Agreement.pdf</div>
-                                                <div className="text-xs text-gray-500">Signed on {new Date(client.lastActive).toLocaleDateString('en-GB')}</div>
+                                                <div className="font-medium text-white">Signed Service Agreement (#DEMO-2026-8892).pdf</div>
+                                                <div className="text-xs text-gray-500">Signed on {new Date(client.lastActive).toLocaleDateString('en-GB')} • Demo PDF Document</div>
                                             </div>
                                         </div>
-                                        <button className="text-va-green-light hover:text-white text-sm font-medium">Download ↓</button>
+                                        <button
+                                            onClick={() => setIsContractModalOpen(true)}
+                                            className="text-va-green-light hover:text-white text-sm font-medium border border-va-green-light/30 px-3 py-1.5 rounded-lg hover:bg-va-green-light/10 transition-all"
+                                        >
+                                            View PDF Preview ↗
+                                        </button>
                                     </div>
                                 ) : (
-                                    <div className="text-center py-12 text-gray-500">
-                                        No documents generated yet.
+                                    <div className="text-center py-12 text-gray-500 space-y-3">
+                                        <div className="text-4xl">📄</div>
+                                        <p>No contract generated for this client yet.</p>
+                                        <button
+                                            onClick={() => setIsContractModalOpen(true)}
+                                            className="px-4 py-2 bg-white/10 hover:bg-white/20 text-white rounded-lg text-xs font-semibold transition-colors"
+                                        >
+                                            Generate Sample Contract Preview
+                                        </button>
                                     </div>
                                 )}
                             </div>
                         </div>
                     )}
+
+            {/* Contract Modal Overlay */}
+            {isContractModalOpen && (
+                <ContractModal
+                    client={client}
+                    onClose={() => setIsContractModalOpen(false)}
+                />
+            )}
 
                     {activeTab === 'files' && (
                         <div>
@@ -283,7 +348,12 @@ export default function ClientDetailView({ client, onBack, onUpdateScope }: Clie
                                                 {client.data.files.map((file, i) => (
                                                     <div key={i} className="flex items-center justify-between p-3 bg-white/5 rounded-lg hover:bg-white/10 transition-colors">
                                                         <span className="text-sm text-gray-300">{file}</span>
-                                                        <button className="text-xs text-blue-400 hover:text-blue-300">Download</button>
+                                                        <button
+                                                            onClick={() => triggerToast(`📥 Downloaded "${file}"`)}
+                                                            className="text-xs text-blue-400 hover:text-blue-300 font-semibold underline"
+                                                        >
+                                                            Download
+                                                        </button>
                                                     </div>
                                                 ))}
                                             </div>
@@ -302,15 +372,42 @@ export default function ClientDetailView({ client, onBack, onUpdateScope }: Clie
                                         <span className="w-2 h-2 bg-va-green-light rounded-full mr-2"></span>
                                         Shared with Client
                                     </h3>
-                                    <div className="bg-black/20 rounded-xl border border-white/5 min-h-[300px] p-4 relative">
-                                        <div className="absolute inset-0 flex items-center justify-center border-2 border-dashed border-white/10 rounded-xl m-4 hover:border-va-green-light/50 transition-colors cursor-pointer group">
-                                            <div className="text-center">
-                                                <span className="text-4xl mb-2 block group-hover:scale-110 transition-transform">📤</span>
-                                                <p className="text-gray-500 group-hover:text-gray-300">Drag & Drop files to share</p>
-                                                <button className="mt-4 px-4 py-2 bg-white/5 hover:bg-white/10 rounded-lg text-sm text-white transition-colors">
-                                                    Browse Files
-                                                </button>
-                                            </div>
+                                    <div className="bg-black/20 rounded-xl border border-white/5 min-h-[300px] p-4 flex flex-col justify-between">
+                                        <div className="space-y-2 mb-4">
+                                            {sharedFiles.map((file, idx) => (
+                                                <div key={idx} className="flex items-center justify-between p-3 bg-white/5 rounded-lg border border-white/5">
+                                                    <div className="flex items-center gap-2">
+                                                        <span className="text-sm">📄</span>
+                                                        <span className="text-xs text-gray-200 font-medium">{file}</span>
+                                                    </div>
+                                                    <span className="text-[10px] text-emerald-400 font-bold">Shared ✅</span>
+                                                </div>
+                                            ))}
+                                        </div>
+
+                                        <input
+                                            type="file"
+                                            ref={fileInputRef}
+                                            onChange={handleFileUpload}
+                                            className="hidden"
+                                        />
+
+                                        <div
+                                            onClick={() => fileInputRef.current?.click()}
+                                            className="border-2 border-dashed border-white/10 rounded-xl p-6 hover:border-va-green-light/50 transition-colors cursor-pointer group text-center"
+                                        >
+                                            <span className="text-3xl mb-1 block group-hover:scale-110 transition-transform">📤</span>
+                                            <p className="text-xs text-gray-400 group-hover:text-gray-200">Click or Drag & Drop files to share with client</p>
+                                            <button
+                                                type="button"
+                                                onClick={(e) => {
+                                                    e.stopPropagation();
+                                                    fileInputRef.current?.click();
+                                                }}
+                                                className="mt-3 px-4 py-1.5 bg-white/10 hover:bg-white/20 rounded-lg text-xs font-semibold text-white transition-colors"
+                                            >
+                                                Browse Local Files
+                                            </button>
                                         </div>
                                     </div>
                                 </div>
